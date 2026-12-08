@@ -2,11 +2,11 @@
 
 Simple website design for DamaxAuto mechanic workshop — live at <https://damaxbarrie.ca>.
 
-Built with [Astro](https://astro.build) 3 and [Tailwind CSS](https://tailwindcss.com), hosted on Firebase Hosting.
+Built with [Astro](https://astro.build) 5 and [Tailwind CSS](https://tailwindcss.com), hosted on Firebase Hosting.
 
 ## Local setup
 
-Requirements: [Node.js](https://nodejs.org) 20 (see `.nvmrc`; `nvm use` picks it up) and npm.
+Requirements: [Node.js](https://nodejs.org) 22 or newer (see `.nvmrc`; `nvm use` picks it up) and npm.
 
 ```sh
 git clone https://github.com/c0balt60/damaxauto.git
@@ -29,7 +29,7 @@ Use npm (not pnpm/yarn) — `package-lock.json` is the only lockfile and CI uses
 - `src/pages/` — one file per route (`index`, `about`, `services`, `pricing`, `contact`, `404`)
 - `src/components/` — shared sections (navbar, hero, footer, …)
 - `src/layouts/` — page wrappers (`Layout.astro` holds SEO/meta tags)
-- `src/content/` — Markdown content collections (schema in `config.ts`)
+- `src/content/` — Markdown content (collections defined in `src/content.config.ts`)
 - `src/assets/` — images processed by Astro; `public/` — files served as-is
 
 Icons use [astro-icon](https://www.astroicon.dev) with local Iconify sets (`@iconify-json/bx`, `ic`, `mdi`, `uil`).

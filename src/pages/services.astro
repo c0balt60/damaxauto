@@ -1,5 +1,5 @@
 ---
-import { getEntry } from "astro:content"
+import { getEntry, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 
@@ -7,7 +7,7 @@ import Container from "@components/container.astro";
 
 // Get the entry directly from the prop on render
 const entry = await getEntry("blog", "services");
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 ---
 
 <Layout title="Services">
