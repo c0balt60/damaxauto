@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Services"
-snippet: "Ornare cum cursus laoreet sagittis nunc fusce posuere per euismod dis vehicula a, semper fames lacus maecenas dictumst pulvinar neque enim non potenti. Torquent hac sociosqu eleifend potenti."
+snippet: "Safety inspections, pre-purchase inspections, diagnostics, brakes, suspension, engine and transmission repair and more at DAMAX Auto in Barrie."
 image: {
     src: "https://images.unsplash.com/photo-1627163439134-7a8c47e08208?&fit=crop&w=430&h=240",
     alt: "Services"

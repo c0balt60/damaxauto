@@ -5,21 +5,44 @@ import Navbar from "@components/navbar/navbar.astro";
 import "@fontsource-variable/inter/index.css";
 
 export interface Props {
-  title: string;
+  title?: string;
+  description?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 
 const resolvedImageWithDomain = new URL(
-  "/opengraph.jpg",
+  "/opengraph1.jpg",
   Astro.site
 ).toString();
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "DAMAX Auto – MTO-approved auto repair, safety inspections and car service in Barrie, Ontario.",
+} = Astro.props;
 
 const makeTitle = title
-  ? title + " | " + "DAMAXAUTO"
-  : "DamaxAuto - Car Repair Service";
+  ? title + " | DAMAX Auto Barrie"
+  : "DAMAX Auto – Auto Repair & Safety Inspections in Barrie, ON";
+
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  name: "DAMAX Auto",
+  url: Astro.site?.toString(),
+  image: resolvedImageWithDomain,
+  telephone: "+1-647-573-7031",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "180 Innisfil St",
+    addressLocality: "Barrie",
+    addressRegion: "ON",
+    postalCode: "L4N 3E7",
+    addressCountry: "CA",
+  },
+  sameAs: ["https://maps.google.com/?cid=5203757496008946446"],
+  // ponytail: openingHours omitted until the client confirms hours
+};
 ---
 
 <!DOCTYPE html>
@@ -30,28 +53,23 @@ const makeTitle = title
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- <link rel="preload" as="image" href={src} alt="Hero" /> -->
     <SEO
       title={makeTitle}
-      description="DamaxAuto is your local certified car repair store."
+      description={description}
       canonical={canonicalURL}
-      twitter={{
-        creator: "@surjithctly",
-        site: "@web3templates",
-        card: "summary_large_image",
-      }}
       openGraph={{
         basic: {
           url: canonicalURL,
           type: "website",
-          title: `DamaxAuto`,
+          title: makeTitle,
           image: resolvedImageWithDomain,
         },
         image: {
-          alt: "DamaxAuto Homepage Screenshot",
+          alt: "DAMAX Auto – car repair in Barrie",
         },
       }}
     />
+    <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
   </head>
   <body>
     <Navbar />

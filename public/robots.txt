@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://damaxbarrie.ca
+Sitemap: https://damaxbarrie.ca/sitemap-index.xml
